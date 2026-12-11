@@ -151,12 +151,9 @@ fun main() {
                     azureAdClient = azureAdClient,
                 )
             }
-        }
-    )
-
-    Runtime.getRuntime().addShutdownHook(
-        Thread {
-            applicationState.ready = false
+            monitor.subscribe(ApplicationStopPreparing) {
+                applicationState.ready = false
+            }
         }
     )
 
