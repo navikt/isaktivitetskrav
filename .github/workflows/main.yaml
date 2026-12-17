@@ -10,4 +10,6 @@ jobs:
       contents: read
       id-token: write
     uses: navikt/isworkflows/.github/workflows/kotlin-build-deploy.yml@master
+    with:
+      java-version: '25'
     secrets: inherit

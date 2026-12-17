@@ -20,7 +20,7 @@ Applikasjon for vurdering av aktivitetskravet i sykefraværsoppfølgingen
 
 #### Requirements
 
-* JDK 21
+* JDK 25
 
 ### Build
 
