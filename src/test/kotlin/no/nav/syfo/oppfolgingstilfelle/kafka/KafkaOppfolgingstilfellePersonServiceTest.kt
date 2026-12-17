@@ -133,7 +133,8 @@ class KafkaOppfolgingstilfellePersonServiceTest {
         val consumerRecords =
             kafkaOppfolgingstilfellePerson.map { createKafkaOppfolgingstilfellePersonConsumerRecord(it) }
         every { mockKafkaConsumerOppfolgingstilfellePerson.poll(any<Duration>()) } returns ConsumerRecords(
-            mapOf(kafkaOppfolgingstilfellePersonTopicPartition to consumerRecords)
+            mapOf(kafkaOppfolgingstilfellePersonTopicPartition to consumerRecords),
+            emptyMap(),
         )
     }
 

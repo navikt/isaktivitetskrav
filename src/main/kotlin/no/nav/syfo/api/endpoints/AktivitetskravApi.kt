@@ -72,7 +72,7 @@ fun Route.registerAktivitetskravApi(
             ) {
                 val personIdent = call.personIdent()
                 val requestDTO: NewAktivitetskravDTO? =
-                    runCatching { call.receiveNullable<NewAktivitetskravDTO>() }.getOrNull()
+                    runCatching { call.receive<NewAktivitetskravDTO?>() }.getOrNull()
                 val previousAktivitetskrav = requestDTO?.previousAktivitetskravUuid?.let {
                     aktivitetskravService.getAktivitetskrav(uuid = it)
                         ?: throw IllegalArgumentException("Failed to create aktivitetskrav: previous aktivitetskrav not found")

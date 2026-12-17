@@ -7,6 +7,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.*
 
+@ConsistentCopyVisibility
 data class ForhandsvarselPdfDTO private constructor(
     val mottakerNavn: String,
     val mottakerFodselsnummer: String,
@@ -14,7 +15,7 @@ data class ForhandsvarselPdfDTO private constructor(
     val documentComponents: List<DocumentComponentDTO>,
 ) {
     companion object {
-        private val formatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy", Locale("no", "NO"))
+        private val formatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy", Locale.forLanguageTag("no-NO"))
 
         fun create(
             mottakerNavn: String,

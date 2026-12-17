@@ -12,4 +12,6 @@ jobs:
     permissions:
       contents: write
     uses: navikt/isworkflows/.github/workflows/gradle-dependency-submission.yml@master
+    with:
+      java-version: '25'
     secrets: inherit

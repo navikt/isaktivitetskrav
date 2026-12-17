@@ -11,6 +11,7 @@ import java.util.*
 private const val FORHANDSVARSEL_ALLOWED_SVARFRIST_DAYS_SHORTEST = 21L
 private const val FORHANDSVARSEL_ALLOWED_SVARFRIST_DAYS_LONGEST = 42L
 
+@ConsistentCopyVisibility
 data class AktivitetskravVarsel internal constructor(
     val uuid: UUID,
     val createdAt: OffsetDateTime,

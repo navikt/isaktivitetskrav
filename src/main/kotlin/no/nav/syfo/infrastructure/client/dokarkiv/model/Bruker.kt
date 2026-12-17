@@ -6,6 +6,7 @@ enum class BrukerIdType(
     PERSON_IDENT("FNR"),
 }
 
+@ConsistentCopyVisibility
 data class Bruker private constructor(
     val id: String,
     val idType: String,

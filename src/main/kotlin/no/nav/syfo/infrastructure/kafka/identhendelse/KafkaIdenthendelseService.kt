@@ -4,7 +4,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import no.nav.syfo.infrastructure.kafka.KafkaConsumerService
 import no.nav.syfo.application.IdenthendelseService
-import org.apache.avro.generic.GenericData
 import org.apache.avro.generic.GenericRecord
 import org.apache.kafka.clients.consumer.KafkaConsumer
 import org.slf4j.Logger
@@ -47,11 +46,15 @@ class KafkaIdenthendelseService(
 }
 
 fun GenericRecord.toKafkaIdenthendelseDTO(): KafkaIdenthendelseDTO {
-    val identifikatorer = (get("identifikatorer") as GenericData.Array<GenericRecord>).map {
+    val identifikatorRecords = get("identifikatorer") as? List<*>
+        ?: throw IllegalStateException("Har mottatt identhendelse uten identifikatorer")
+    val identifikatorer = identifikatorRecords.map { identifikatorRecord ->
+        val identifikator = identifikatorRecord as? GenericRecord
+            ?: throw IllegalStateException("Har mottatt ugyldig identifikator")
         Identifikator(
-            idnummer = it.get("idnummer").toString(),
-            gjeldende = it.get("gjeldende").toString().toBoolean(),
-            type = when (it.get("type").toString()) {
+            idnummer = identifikator.get("idnummer").toString(),
+            gjeldende = identifikator.get("gjeldende").toString().toBoolean(),
+            type = when (identifikator.get("type").toString()) {
                 "FOLKEREGISTERIDENT" -> IdentType.FOLKEREGISTERIDENT
                 "AKTORID" -> IdentType.AKTORID
                 "NPID" -> IdentType.NPID
