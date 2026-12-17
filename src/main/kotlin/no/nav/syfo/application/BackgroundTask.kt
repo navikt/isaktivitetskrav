@@ -7,11 +7,12 @@ import java.util.concurrent.Executors
 import kotlin.coroutines.CoroutineContext
 
 private val log: Logger = LoggerFactory.getLogger("no.nav.syfo")
+private val backgroundTaskScope = CoroutineScope(SupervisorJob() + Dispatchers.Unbounded)
 
 fun launchBackgroundTask(
     applicationState: ApplicationState,
     action: suspend CoroutineScope.() -> Unit,
-): Job = GlobalScope.launch(Dispatchers.Unbounded) {
+): Job = backgroundTaskScope.launch {
     try {
         action()
     } catch (ex: Exception) {

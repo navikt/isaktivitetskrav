@@ -8,6 +8,7 @@ enum class BrevkodeType(
     AKTIVITETSKRAV_STANS("OPPF_AKTIVITETSKRAV_STANS"),
 }
 
+@ConsistentCopyVisibility
 data class Dokument private constructor(
     val brevkode: String,
     val dokumentKategori: String? = null,

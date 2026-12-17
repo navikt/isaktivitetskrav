@@ -14,6 +14,7 @@ enum class VariantformatType(
 
 const val DOKUMENTVARIANT_FILNAVN_MAX_LENGTH = 200
 
+@ConsistentCopyVisibility
 data class Dokumentvariant private constructor(
     val filnavn: String,
     val filtype: String,
